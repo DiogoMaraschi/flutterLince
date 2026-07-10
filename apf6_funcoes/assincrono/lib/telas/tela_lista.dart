@@ -1,5 +1,6 @@
 import 'package:assincrono/main.dart';
 import 'package:assincrono/model/tipo_sanguineo.dart';
+import 'package:assincrono/telas/tela_formulario.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -42,9 +43,29 @@ class _TelaListaState extends State<TelaLista> {
                     return Container(
                       color: corTipoSanguineo(p.tipoSanguineo),
                       child: ListTile(
-                        trailing: IconButton(
-                          icon: Icon(Icons.delete),
-                          onPressed: () => estado.excluir(p),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.edit),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) {
+                                      return TelaFormulario(pessoa: p);
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.delete),
+                              onPressed: () {
+                                estado.excluir(p);
+                              },
+                            ),
+                          ],
                         ),
                         title: Text(p.nome),
                         subtitle: Text(

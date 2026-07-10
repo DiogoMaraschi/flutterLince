@@ -17,14 +17,24 @@ class _TelaFormularioState extends State<TelaFormulario> {
   final formKey = GlobalKey<FormState>();
 
   final nomeController = TextEditingController();
-
   final emailController = TextEditingController();
-
   final telefoneController = TextEditingController();
-
   final githubController = TextEditingController();
 
   TipoSanguineo tipoSelecionado = TipoSanguineo.aPositivo;
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (widget.pessoa != null) {
+      nomeController.text = widget.pessoa!.nome;
+      emailController.text = widget.pessoa!.email;
+      telefoneController.text = widget.pessoa!.telefone;
+      githubController.text = widget.pessoa!.github;
+      tipoSelecionado = widget.pessoa!.tipoSanguineo;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,18 +47,45 @@ class _TelaFormularioState extends State<TelaFormulario> {
           child: Column(
             children: [
               TextFormField(
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Digite o nome';
+                  }
+                  return null;
+                },
                 controller: nomeController,
                 decoration: const InputDecoration(labelText: 'Nome completo'),
               ),
               TextFormField(
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Digite o e-mail';
+                  }
+                  if (!value.contains('@')) {
+                    return 'Digite um e-mail valido';
+                  }
+                  return null;
+                },
                 controller: emailController,
                 decoration: const InputDecoration(labelText: 'E-mail'),
               ),
               TextFormField(
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Digite o telefone';
+                  }
+                  return null;
+                },
                 controller: telefoneController,
                 decoration: const InputDecoration(labelText: 'Telefone'),
               ),
               TextFormField(
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Digite o github';
+                  }
+                  return null;
+                },
                 controller: githubController,
                 decoration: const InputDecoration(labelText: 'Link do GitHub'),
               ),
@@ -66,7 +103,7 @@ class _TelaFormularioState extends State<TelaFormulario> {
               ),
               ElevatedButton(
                 onPressed: () {
-                  final pessoa = Pessoa(
+                  final pessoaNova = Pessoa(
                     nome: nomeController.text,
                     email: emailController.text,
                     telefone: telefoneController.text,
@@ -77,7 +114,22 @@ class _TelaFormularioState extends State<TelaFormulario> {
                     context,
                     listen: false,
                   );
-                  provider.incluir(pessoa);
+
+                  if (widget.pessoa == null) {
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
+                    provider.incluir(pessoaNova);
+                  } else {
+                    final index = provider.pessoas.indexOf(widget.pessoa!);
+
+                    if (!formKey.currentState!.validate()) {
+                      return;
+                    }
+
+                    provider.alterar(index, pessoaNova);
+                  }
+
                   Navigator.pop(context);
                 },
                 child: const Text('Salvar'),
