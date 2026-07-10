@@ -39,7 +39,11 @@ class _TelaFormularioState extends State<TelaFormulario> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Cadastrar pessoa')),
+      appBar: AppBar(
+        title: Text(
+          widget.pessoa == null ? 'Cadastrar pessoa' : 'Editar pessoa',
+        ),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Form(
@@ -48,7 +52,7 @@ class _TelaFormularioState extends State<TelaFormulario> {
             children: [
               TextFormField(
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Digite o nome';
                   }
                   return null;
@@ -58,7 +62,7 @@ class _TelaFormularioState extends State<TelaFormulario> {
               ),
               TextFormField(
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Digite o e-mail';
                   }
                   if (!value.contains('@')) {
@@ -71,7 +75,7 @@ class _TelaFormularioState extends State<TelaFormulario> {
               ),
               TextFormField(
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Digite o telefone';
                   }
                   return null;
@@ -81,7 +85,7 @@ class _TelaFormularioState extends State<TelaFormulario> {
               ),
               TextFormField(
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
+                  if (value == null || value.trim().isEmpty) {
                     return 'Digite o github';
                   }
                   return null;
@@ -90,10 +94,13 @@ class _TelaFormularioState extends State<TelaFormulario> {
                 decoration: const InputDecoration(labelText: 'Link do GitHub'),
               ),
               DropdownButtonFormField<TipoSanguineo>(
-                value: tipoSelecionado,
+                initialValue: tipoSelecionado,
                 decoration: const InputDecoration(labelText: 'Tipo sanguíneo'),
                 items: TipoSanguineo.values.map((tipo) {
-                  return DropdownMenuItem(value: tipo, child: Text(tipo.name));
+                  return DropdownMenuItem(
+                    value: tipo,
+                    child: Text(nomeTipoSanguineo(tipo)),
+                  );
                 }).toList(),
                 onChanged: (valor) {
                   setState(() {
@@ -132,7 +139,9 @@ class _TelaFormularioState extends State<TelaFormulario> {
 
                   Navigator.pop(context);
                 },
-                child: const Text('Salvar'),
+                child: Text(
+                  widget.pessoa == null ? 'Cadastrar' : 'Salvar alterações',
+                ),
               ),
             ],
           ),
