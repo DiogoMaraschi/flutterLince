@@ -1,4 +1,6 @@
+import 'package:assincrono/telas/tela_formulario.dart';
 import 'package:assincrono/telas/tela_inicial.dart';
+import 'package:assincrono/telas/tela_lista.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -67,24 +69,14 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      initialRoute: '/',
+      routes: {
+        '/': (context) => TelaInicial(),
+        '/lista': (context) => TelaLista(),
+        '/formulario': (context) => TelaFormulario(),
+      },
       theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: darkBlue),
       debugShowCheckedModeBanner: false,
-      home: Scaffold(body: Center(child: MyWidget())),
-    );
-  }
-}
-
-class MyWidget extends StatefulWidget {
-  @override
-  State<MyWidget> createState() => _MyWidgetState();
-}
-
-class _MyWidgetState extends State<MyWidget> {
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      'Tela Inicial',
-      style: Theme.of(context).textTheme.headlineMedium,
     );
   }
 }

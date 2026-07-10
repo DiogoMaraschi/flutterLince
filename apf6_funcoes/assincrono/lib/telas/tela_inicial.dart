@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class telaInicial extends StatelessWidget {
-  const telaInicial({super.key});
+class TelaInicial extends StatelessWidget {
+  const TelaInicial({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -13,13 +13,13 @@ class telaInicial extends StatelessWidget {
           children: [
             ElevatedButton(
               onPressed: () {
-                print('botao 1');
+                Navigator.pushNamed(context, '/formulario');
               },
               child: Text('Cadastrar Pessoa'),
             ),
             ElevatedButton(
               onPressed: () {
-                print('botao 2');
+                Navigator.pushNamed(context, '/lista');
               },
               child: Text('Listar Pessoas'),
             ),

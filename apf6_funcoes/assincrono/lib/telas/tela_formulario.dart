@@ -1,1 +1,87 @@
+import 'package:assincrono/main.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+class TelaFormulario extends StatefulWidget {
+  const TelaFormulario({super.key});
+
+  @override
+  State<TelaFormulario> createState() => _TelaFormularioState();
+}
+
+class _TelaFormularioState extends State<TelaFormulario> {
+  final formKey = GlobalKey<FormState>();
+
+  final nomeController = TextEditingController();
+
+  final emailController = TextEditingController();
+
+  final telefoneController = TextEditingController();
+
+  final githubController = TextEditingController();
+
+  TipoSanguineo tipoSelecionado = TipoSanguineo.aPositivo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Cadastrar pessoa')),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Form(
+          key: formKey,
+          child: Column(
+            children: [
+              TextFormField(
+                controller: nomeController,
+                decoration: const InputDecoration(labelText: 'Nome completo'),
+              ),
+              TextFormField(
+                controller: emailController,
+                decoration: const InputDecoration(labelText: 'E-mail'),
+              ),
+              TextFormField(
+                controller: telefoneController,
+                decoration: const InputDecoration(labelText: 'Telefone'),
+              ),
+              TextFormField(
+                controller: githubController,
+                decoration: const InputDecoration(labelText: 'Link do GitHub'),
+              ),
+              DropdownButtonFormField<TipoSanguineo>(
+                value: tipoSelecionado,
+                decoration: const InputDecoration(labelText: 'Tipo sanguíneo'),
+                items: TipoSanguineo.values.map((tipo) {
+                  return DropdownMenuItem(value: tipo, child: Text(tipo.name));
+                }).toList(),
+                onChanged: (valor) {
+                  setState(() {
+                    tipoSelecionado = valor!;
+                  });
+                },
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  final pessoa = Pessoa(
+                    nome: nomeController.text,
+                    email: emailController.text,
+                    telefone: telefoneController.text,
+                    github: githubController.text,
+                    tipoSanguineo: tipoSelecionado,
+                  );
+                  final provider = Provider.of<EstadoListaDePessoas>(
+                    context,
+                    listen: false,
+                  );
+                  provider.incluir(pessoa);
+                  Navigator.pop(context);
+                },
+                child: const Text('Salvar'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
