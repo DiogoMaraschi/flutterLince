@@ -1,9 +1,13 @@
 import 'package:assincrono/main.dart';
+import 'package:assincrono/model/pessoa.dart';
+import 'package:assincrono/model/tipo_sanguineo.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class TelaFormulario extends StatefulWidget {
-  const TelaFormulario({super.key});
+  const TelaFormulario({super.key, this.pessoa});
+
+  final Pessoa? pessoa;
 
   @override
   State<TelaFormulario> createState() => _TelaFormularioState();

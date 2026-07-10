@@ -1,3 +1,5 @@
+import 'package:assincrono/model/pessoa.dart';
+import 'package:assincrono/model/tipo_sanguineo.dart';
 import 'package:assincrono/telas/tela_formulario.dart';
 import 'package:assincrono/telas/tela_inicial.dart';
 import 'package:assincrono/telas/tela_lista.dart';
@@ -13,35 +15,6 @@ void main() {
       child: MyApp(),
     ),
   );
-}
-
-enum TipoSanguineo {
-  aPositivo,
-  aNegativo,
-  bPositivo,
-  bNegativo,
-  oPositivo,
-  oNegativo,
-  abPositivo,
-  abNegativo,
-}
-
-class Pessoa {
-  const Pessoa({
-    required this.nome,
-    required this.email,
-    required this.telefone,
-    required this.github,
-    required this.tipoSanguineo,
-  });
-
-  final String nome;
-  final String email;
-  final String telefone;
-  final String github;
-  final TipoSanguineo tipoSanguineo;
-
-  // todo: implementar equals e hashcode
 }
 
 class EstadoListaDePessoas with ChangeNotifier {
